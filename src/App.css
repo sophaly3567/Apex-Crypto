@@ -1,0 +1,459 @@
+:root {
+  --primary: #10b981;
+  --primary-hover: #059669;
+  --red: #f43f5e;
+  --red-hover: #e11d48;
+  --bg-gradient: radial-gradient(circle at top right, #0d1e19, #020617);
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --glow-shadow: 0 0 25px rgba(16, 185, 129, 0.15);
+}
+
+.crypto-container {
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  padding: 3rem 4rem;
+  box-sizing: border-box;
+}
+
+/* Header */
+.crypto-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.brand-logo {
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: white;
+  box-shadow: var(--glow-shadow);
+}
+
+.brand h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.clock-widget {
+  text-align: right;
+}
+
+.clock-time {
+  font-size: 2.25rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #ffffff, #a1a1aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.clock-date {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Portfolio Stats Card */
+.portfolio-stats-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.stat-value.cash {
+  color: #3b82f6;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 50px;
+  background: var(--glass-border);
+}
+
+.badge-pro {
+  align-self: flex-start;
+  background: linear-gradient(to right, #10b981, #3b82f6);
+  color: white;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: var(--glow-shadow);
+}
+
+/* Grid Layout */
+.crypto-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.glass-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+/* Left Pane elements */
+.left-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.coin-list-card {
+  padding-bottom: 1.5rem;
+}
+
+.coin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.coin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.coin-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.coin-row.selected {
+  border-color: var(--primary);
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.coin-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.coin-symbol-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+}
+
+.coin-meta h4 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.holding-count {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.coin-pricing {
+  text-align: right;
+}
+
+.coin-price {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.coin-change {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.coin-change.pos, .dynamic-change.pos {
+  color: #10b981;
+}
+
+.coin-change.neg, .dynamic-change.neg {
+  color: #f43f5e;
+}
+
+/* Chart card */
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.chart-header h3 {
+  margin: 0;
+}
+
+.dynamic-change {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.chart-wrapper {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  padding: 1rem;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 180px;
+}
+
+/* Right Pane Elements */
+.right-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.trade-type-selectors {
+  display: flex;
+  gap: 0.85rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.35rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.type-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.type-btn.active-buy {
+  background: var(--primary);
+  color: #020617;
+  box-shadow: var(--glow-shadow);
+}
+
+.type-btn.active-sell {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.3);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.trade-amount-input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 0.85rem 1.25rem;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.trade-amount-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.estimate-calc {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 8px;
+}
+
+.submit-trade-btn {
+  width: 100%;
+  border: none;
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.submit-trade-btn.btn-buy {
+  background: var(--primary);
+  color: #020617;
+  box-shadow: var(--glow-shadow);
+}
+
+.submit-trade-btn.btn-buy:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.submit-trade-btn.btn-sell {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 0 25px rgba(244, 63, 94, 0.3);
+}
+
+.submit-trade-btn.btn-sell:hover {
+  background: var(--red-hover);
+  transform: translateY(-2px);
+}
+
+/* Ledger Card */
+.ledger-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--glass-border);
+  padding: 0.85rem 1.25rem;
+  border-radius: 12px;
+}
+
+.ledger-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ledger-type-indicator {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+}
+
+.ledger-type-indicator.buy {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.ledger-type-indicator.sell {
+  background: rgba(244, 63, 94, 0.1);
+  color: #f43f5e;
+}
+
+.ledger-time {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.ledger-total {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 968px) {
+  .crypto-container {
+    padding: 2rem;
+  }
+  .portfolio-stats-card {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .stat-divider {
+    display: none;
+  }
+  .crypto-grid {
+    grid-template-columns: 1fr;
+  }
+}
